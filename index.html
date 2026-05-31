@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moda Style | Oversized</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="logo">MODA STYLE</div>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Oversized</a>
+    <a href="#">Streetwear</a>
+    <a href="#">Contato</a>
+  </nav>
+
+  <button onclick="abrirCarrinho()" class="btn-carrinho">
+    🛒 <span id="contador">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <h1>COLEÇÃO OVERSIZED</h1>
+  <p>Peças modernas, confortáveis e com estilo urbano.</p>
+  <a href="#produtos" class="btn-hero">Ver produtos</a>
+</section>
+
+<main>
+  <section class="admin">
+    <h2>Adicionar Produto</h2>
+
+    <input id="nome" placeholder="Nome do produto">
+    <input id="preco" type="number" placeholder="Preço">
+    <input id="imagem" placeholder="URL da imagem">
+
+    <select id="categoria">
+      <option value="Oversized">Oversized</option>
+      <option value="Camisas">Camisas</option>
+      <option value="Calças">Calças</option>
+      <option value="Moletons">Moletons</option>
+    </select>
+
+    <input id="estoqueP" type="number" placeholder="P">
+    <input id="estoqueM" type="number" placeholder="M">
+    <input id="estoqueG" type="number" placeholder="G">
+    <input id="estoqueGG" type="number" placeholder="GG">
+
+    <button onclick="adicionarProduto()">Adicionar</button>
+  </section>
+
+  <section class="barra-filtros">
+    <input id="pesquisa" placeholder="Buscar produto..." oninput="mostrarProdutos()">
+
+    <select id="filtroCategoria" onchange="mostrarProdutos()">
+      <option value="todos">Todas as categorias</option>
+      <option value="Oversized">Oversized</option>
+      <option value="Camisas">Camisas</option>
+      <option value="Calças">Calças</option>
+      <option value="Moletons">Moletons</option>
+    </select>
+
+    <select id="ordenar" onchange="mostrarProdutos()">
+      <option value="padrao">Ordenar</option>
+      <option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option>
+    </select>
+  </section>
+
+  <h2 class="titulo-secao" id="produtos">Oversized</h2>
+  <div id="listaProdutos" class="produtos"></div>
+</main>
+
+<aside id="carrinhoLateral" class="carrinho">
+  <button class="fechar" onclick="fecharCarrinho()">×</button>
+  <h2>Seu carrinho</h2>
+  <div id="itensCarrinho"></div>
+  <h3 id="total">Total: R$ 0,00</h3>
+  <button class="finalizar" onclick="finalizarCompra()">Finalizar no WhatsApp</button>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
